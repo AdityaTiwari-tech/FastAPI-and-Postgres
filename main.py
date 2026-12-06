@@ -1,5 +1,5 @@
 # Step 1 get the DATABASE_URL from the .env file
-
+from fastapi.middleware.cors import CORSMiddleware
 
 from dotenv import load_dotenv
 import os
@@ -111,7 +111,13 @@ from sqlalchemy.orm import Session
 
 app = FastAPI()
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_headers=["*"],
+    allow_methods=["*"],
+    allow_origins=["*"]
+)
 @app.get("/", include_in_schema=False)
 def home():
     return RedirectResponse(url="/docs")
